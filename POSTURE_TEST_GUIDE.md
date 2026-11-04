@@ -1,5 +1,7 @@
 # BPX 站立/等待/趴下真机调试指南
 
+> 本文是独立诊断 profile 的参考指南，不代表默认发布能力；当前统一部署操作见 [SDK_TEST_GUIDE.md](SDK_TEST_GUIDE.md)。
+
 本指南只验证 BPX SDK v1.0.8 `MotionLevelControl` 的两个姿态接口：
 `setStandUp()` 和 `setSitDown()`。流程为“确认机器人已完全趴下 -> 站立 ->
 保持 3 秒 -> 趴下”。它不属于当前 Robonix 发布 profile，也不会向 Atlas 声明
@@ -85,6 +87,3 @@ posture cycle complete: LyingDown(0)
 
 完成本测试只证明这两个厂商接口和状态闭环在当前硬件上可用；在 Robonix `posture`
 服务、生命周期互斥和完整故障测试完成前，仍不得把姿态能力加入发布清单。
-
-2026-09-03 首次状态闭环结果见
-[POSTURE_VALIDATION.md](POSTURE_VALIDATION.md)。

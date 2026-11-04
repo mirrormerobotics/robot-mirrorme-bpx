@@ -1,5 +1,7 @@
 # BPX Robonix posture 服务真机测试
 
+> 本文是独立诊断 profile 的参考指南，不代表默认发布能力；当前统一部署操作见 [SDK_TEST_GUIDE.md](SDK_TEST_GUIDE.md)。
+
 本文验证 `v0.1.0-dev.2` 正式发布身份中的
 `robonix/primitive/quadruped/posture` 服务。发布面只增加精确的 `stand`、`sit`
 白名单；仍明确排除 `twist_in`、`move`、步态、阻尼、zero-position 和
@@ -127,6 +129,3 @@ bash scripts/call-posture-test.sh sit mirrorme_bpx_posture
 该身份使用 `package_manifest.posture-test.yaml` 和 provider
 `mirrorme_bpx_posture`。测试身份不得提交 Catalog；Catalog 只引用
 `v0.1.0-dev.2` 的正式发布身份 `mirrorme_bpx`。
-
-首次顺序 stand/sit RPC 真机结果见
-[POSTURE_SERVICE_VALIDATION.md](POSTURE_SERVICE_VALIDATION.md)。

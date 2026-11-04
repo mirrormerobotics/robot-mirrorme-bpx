@@ -1,6 +1,6 @@
 # 未发布运动能力：离线联调与真机验收
 
-剩余项目的逐项方法、自动证据采集与分析见 [REMAINING_TESTS.md](REMAINING_TESTS.md)。
+> 本文是独立诊断 profile 的参考指南，不代表默认发布能力；当前统一部署操作见 [SDK_TEST_GUIDE.md](SDK_TEST_GUIDE.md)。
 
 新增 `twist_in` 连续平面速度和标准 `move` RPC，独立于已发布的 odom/stand/sit。
 `robonix_manifest.motion-test-fake.yaml` 完全离线；`robonix_manifest.chassis-test.yaml`

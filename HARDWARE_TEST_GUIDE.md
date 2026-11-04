@@ -4,10 +4,6 @@
 Deployment。当前验证范围仅包含状态读取、ROS 2 数据、Robonix 能力声明、生命周期
 和停机清理，不包含站立、行走、关节控制、建图或导航。
 
-验证结果记录模板见 [HARDWARE_CHECKLIST.md](HARDWARE_CHECKLIST.md)，已有验证证据见
-[HARDWARE_VALIDATION.md](HARDWARE_VALIDATION.md)，安全边界见
-[SAFETY.md](SAFETY.md)。
-
 ## 1. 安全边界
 
 SDK read-only profile：
@@ -554,6 +550,4 @@ python3 -m bpx_quadruped.odom_acceptance compare \
 时间戳是否回退独立报告，不推断其单位、不直接认定坐标重置，也不跨进程比较主机
 单调时间。SDK Odom 与时间戳由独立 getter 读取，并非原子快照。
 
-完成后提供原始 JSONL、报告、现场备注和照片／视频。仅在实际证据充分时更新
-`HARDWARE_VALIDATION.md`、验收清单与 TODO，分别填写启动原点、初始朝向、SDK 重连、
-整机重启四项结论；不能用“工具测试通过”替代真机验收。
+将原始 JSONL、报告及现场测量记录保存在独立证据目录，填写 [HARDWARE_CHECKLIST.md](HARDWARE_CHECKLIST.md)。

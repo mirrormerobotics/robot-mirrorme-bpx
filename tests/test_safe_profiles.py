@@ -163,15 +163,6 @@ class SafeProfilesTest(unittest.TestCase):
         self.assertIn("测试身份不得提交 Catalog", guide)
         self.assertIn("不创建 `JointLevelControl`", guide)
 
-    def test_posture_service_hardware_result_records_both_state_closures(self) -> None:
-        result = (ROBOT_ROOT / "POSTURE_SERVICE_VALIDATION.md").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn('"standing confirmed: Motion(6)"', result)
-        self.assertIn('"sitting confirmed: LyingDown(0)"', result)
-        self.assertIn('"provider_id": "mirrorme_bpx_posture"', result)
-        self.assertIn("dev.2 正式发布身份", result)
-        self.assertIn("并发 RPC 拒绝", result)
 
 
 if __name__ == "__main__":

@@ -25,7 +25,7 @@ Usage: bash scripts/motion-test.sh ACTION [options]
   velocity --linear-x 0.1 --duration-sec 1
 Movement uses the standard bounded move RPC. Each move stops; the next command needs no arm. stop cancels current motion; shutdown disables the service.
 Bounded distance/angle moves default to minimum targets 0.25 m/s / 0.25 rad/s.
-Timed velocity and Twist are not boosted. See M5_VALIDATION_2026-10-14.md.
+Timed velocity and Twist are not boosted. See SDK_TEST_GUIDE.md.
 Start the service in one terminal; operate from another. WSL NAT still needs
 the Windows state-relay.ps1 process. See MOTION_TEST_GUIDE.md.
 EOF

@@ -1,10 +1,7 @@
-# 无真机开发与交接
+# 无真机开发
 
-当前发布能力仍为 `odom` 与精确的 `stand`/`sit`。离线开发从两仓库的
-`feature/operator-cli-odom-handoff` 继续，不把该分支或本地测试误认为新版已发布。
-本文入口只运行 fake/replay，不调用 SDK，也不启动默认的真机 Deployment。
-
-本次接手验证结果见 [OFFLINE_VALIDATION.md](OFFLINE_VALIDATION.md)。
+当前发布提供 odom、stand/sit、move 和 twist_in。两个仓库使用配套 master/tag；
+本指南只运行 fake/replay，不调用真机 SDK。版本与验证范围见 RELEASE_NOTES.md。
 
 ## 目录与基线
 
@@ -41,8 +38,7 @@ git -C .deps/robonix submodule update --init --depth 1 \
 ROS 2 Humble/Python 3.10 在固定 Ubuntu 22.04 镜像中运行，不要求安装 Windows ROS。
 Rust 工具链由固定 Rust 1.91.0 镜像提供。
 
-本次接手机器使用已有的 `Ubuntu-20.04` WSL2，在其中安装 Docker Engine 26.1.3
-和 Buildx 0.14.1，未安装 Docker Desktop。常用检查：
+WSL2 可使用 Docker Engine 或 Docker Desktop；以下以 Ubuntu-20.04 为例检查：
 
 ```powershell
 wsl -d Ubuntu-20.04 -- docker version
@@ -68,9 +64,8 @@ Rust 依赖。源码仍可在 Windows 工作区编辑。
 如果 GitHub / Docker Hub 直连失败，需要分别配置 Git、Docker daemon、
 Docker 客户端/构建容器。不要关闭 TLS 校验或更换已经固定的镜像 digest。
 
-本机 Windows 现有代理端口为 7897。WSL 到 Windows 的当前地址可用
-`ip route show default` 查看；本次为 `172.29.32.1`。它不是可移植的固定地址，
-WSL 网络重建后需重新核对。确认代理允许来自 WSL 的访问后，可测试：
+如使用代理，请按本机配置替换端口。WSL 到 Windows 的地址可用
+`ip route show default` 查看，网络重建后需重新核对。确认代理允许来自 WSL 的访问后，可测试：
 
 ```bash
 curl -I -x http://WINDOWS_HOST:7897 https://github.com
@@ -117,7 +112,7 @@ BPX 测试，不要与其他整机启动并行运行。工具不会清理其他�
 
 ## 外置 SDK 的离线检查
 
-从 SDK 官方 `v1.0.8` Release 获取 CPython 3.10 Linux x86_64 wheel，放入
+从 SDK 官方 `v1.0.9` Release 获取 CPython 3.10 Linux x86_64 wheel，放入
 `.deps/sdk/`。校验值应为
 `23dec27cd4c90cfe5531fbccf5db15e44c5ec4d4b6d2a76941e61def957db115`。
 Primitive 根目录运行：
@@ -134,8 +129,3 @@ bash scripts/verify-sdk-wheel.sh /absolute/path/to/the-release.whl
 按 `HARDWARE_TEST_GUIDE.md` 第 15 节采集启动原点、初始朝向、SDK 重连、整机重启
 数据，再用 Primitive 的 `odom_acceptance compare` 分析。缺少 SDK/机器人版本、
 冻结/断连数据或采集未完成时，报告为证据不足，不给出连续/重置候选结论。
-
-其他开放项保留在 `ACCEPTANCE.md`：IMU 外参、关节方向/零位、机器人 watchdog、
-急停与控制权仲裁、真机故障注入、原生生产主机复验和 SDK 内部 SBOM 审计。
-通用速度与 move 已加入独立测试配置，操作与现场清单见 `MOTION_TEST_GUIDE.md`。
-离线测试通过不扩大发布能力，也不代表物理停止或运动精度已验收。

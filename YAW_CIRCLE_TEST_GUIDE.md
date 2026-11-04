@@ -1,5 +1,7 @@
 # BPX 站立/原地一圈/停止/趴下手动测试指南
 
+> 本文是独立诊断 profile 的参考指南，不代表默认发布能力；当前统一部署操作见 [SDK_TEST_GUIDE.md](SDK_TEST_GUIDE.md)。
+
 本指南用于操作者手动验证 BPX SDK v1.0.8 `MotionLevelControl` 的 yaw 速度控制。
 脚本不会由任何 Robonix manifest 自动启动，也不代表已经接入或发布 `twist_in`。
 执行流程是：
